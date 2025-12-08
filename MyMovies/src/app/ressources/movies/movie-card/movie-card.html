@@ -1,0 +1,6 @@
+@let movie = movieInput();
+<div class="movie-card">
+    <h2>{{ movie.title }}</h2>
+    <p>{{ movie.description }}</p>
+    <p>Release Date: {{ movie.releaseDate | date }}</p>
+</div>

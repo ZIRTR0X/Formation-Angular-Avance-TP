@@ -1,1 +1,113 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+    background-color: #181a1b;
+    color: #ffffff;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+}
+
+h2 {
+  color: #ffffff;
+  font-size: 2rem;
+  margin: 16px 0;
+  margin-bottom: 30px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+
+form {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: center;
+  border: white 1px solid;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+form input {
+  padding: 8px 12px;
+  border: 1px solid #a09f9f;
+  background-color: white;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+form button {
+  padding: 8px 16px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.movie-card {
+  background: #2d3133;
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  max-width: 400px;
+  color: white;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.movie-card h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.movie-card p {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.movie-card p:last-child {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  color: #cdcece;
+  font-weight: 500;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ecf0f1;
+}
