@@ -1,5 +1,4 @@
-import { Component, computed, linkedSignal, signal } from '@angular/core';
-import { MOVIES_MOCK } from '../../ressources/movies/movies.mock';
+import { Component, computed, inject, linkedSignal, OnInit } from '@angular/core';
 import { Movie } from '../../ressources/movies/models/movie.model';
 import { MovieCardComponent } from '../../ressources/movies/movie-card/movie-card.component';
 
@@ -8,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { MoviesStore } from '../../ressources/movies/stores/movies.store';
 
 @Component({
   selector: 'app-movies-list-page',
@@ -24,11 +24,17 @@ import { provideNativeDateAdapter } from '@angular/material/core';
   templateUrl: './movies-list-page.html',
   styleUrl: './movies-list-page.css',
 })
-export class MoviesListPage {
+export class MoviesListPage implements OnInit{
 
-  readonly movies = signal<Movie[]>(MOVIES_MOCK);
+  ngOnInit(): void {
+    this.movieStore.getMovies();
+  }
+
+  readonly movies = computed<Movie[]>(() => this.movieStore.movies());
   readonly moviesCount = computed(() => this.movies().length);
   readonly moviesCountLinked = linkedSignal(() => this.movies().length);
+  readonly movieStore = inject(MoviesStore);
+  readonly isLoading = computed(() => this.movieStore.isLoading());
 
   add(): void {
     this.moviesCountLinked.update((count) => count + 1);  
@@ -41,12 +47,7 @@ export class MoviesListPage {
   })
 
   onSubmit(): void {
-
-    this.movies.update((movies) => [
-      ...movies,
-      this.movieForm.value
-    ]);
-    
+    this.movieStore.addMovie(this.movieForm.value);
     this.movieForm.reset();
   }
 

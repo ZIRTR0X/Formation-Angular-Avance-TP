@@ -1,41 +1,49 @@
- <h1>Movies List</h1>
+<h1>Movies List</h1>
 
-@if (moviesCount() > 0) {
-    <p>
-        <span>Movies count :</span> {{moviesCount()}}
-        <span>Movies count 2:</span> {{moviesCountLinked()}}
-    </p>
-} @else {
-    <p>No movies available.</p>
+@defer (when !isLoading()) {
+    @if (moviesCount() > 0) {
+        <p>
+            <span>Movies count :</span> {{moviesCount()}}
+        </p>
+        <p>
+            <span>Movies count 2:</span> {{moviesCountLinked()}}
+        </p>
+    } @else {
+        <p>No movies available.</p>
+    }
+
+    <button (click)="add()">Add</button>
+
+
+    @for (movie of movies(); track movie.id) {
+        <app-movies-card [movieInput]="movie"/>
+    }
+
+    <form [formGroup]="movieForm" (ngSubmit)="onSubmit()">
+        <label>Title :</label>
+        <input type="text" formControlName="title" placeholder="Movie Title">
+    
+        <br>
+
+        <label>Description :    </label>
+        <input type="text" formControlName="description">
+
+        <mat-form-field>
+            <mat-label>Release date :</mat-label>
+
+            <input matInput [matDatepicker]="picker" formControlName="releaseDate">
+
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <br>
+
+        <button type="submit">Add</button>
+    </form>
+
 }
-
-<button (click)="add()">Add</button>
-
-
-@for (movie of movies(); track movie.id) {
-    <app-movies-card [movieInput]="movie"/>
+@placeholder() {
+    <p>Loading movies...</p>
 }
-
- <form [formGroup]="movieForm" (ngSubmit)="onSubmit()">
-    <label>Title :</label>
-    <input type="text" formControlName="title" placeholder="Movie Title">
- 
-    <br>
-
-    <label>Description :    </label>
-    <input type="text" formControlName="description">
-
-    <mat-form-field>
-        <mat-label>Release date :</mat-label>
-
-        <input matInput [matDatepicker]="picker" formControlName="releaseDate">
-
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-
-        <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field>
-
-    <br>
-
-    <button type="submit">Add</button>
-</form>
