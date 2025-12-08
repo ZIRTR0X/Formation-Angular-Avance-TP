@@ -17,7 +17,7 @@ import { MoviesStore } from '../../ressources/movies/stores/movies.store';
     MatInputModule,
     MatDatepickerModule,
     MovieCardComponent
-],
+  ],
   providers: [
     provideNativeDateAdapter()
   ],
