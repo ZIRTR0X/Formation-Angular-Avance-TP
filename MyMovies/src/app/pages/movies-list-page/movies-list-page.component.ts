@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, linkedSignal, signal } from '@angular/core';
 import { MOVIES_MOCK } from '../../ressources/movies/movies.mock';
 import { Movie } from '../../ressources/movies/models/movie.model';
 import { MovieCardComponent } from '../../ressources/movies/movie-card/movie-card.component';
@@ -29,6 +29,11 @@ export class MoviesListPage {
 
   readonly movies = signal<Movie[]>(MOVIES_MOCK);
   readonly moviesCount = computed(() => this.movies().length);
+  readonly moviesCountLinked = linkedSignal(() => this.movies().length);
+
+  add(): void {
+    this.moviesCountLinked.update((count) => count + 1);  
+  }
 
   readonly movieForm: FormGroup = new FormGroup({
       title: new FormControl(''),
