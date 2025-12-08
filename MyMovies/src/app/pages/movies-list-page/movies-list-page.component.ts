@@ -2,7 +2,7 @@ import { Component, computed, linkedSignal, signal } from '@angular/core';
 import { MOVIES_MOCK } from '../../ressources/movies/movies.mock';
 import { Movie } from '../../ressources/movies/models/movie.model';
 import { MovieCardComponent } from '../../ressources/movies/movie-card/movie-card.component';
-import { CommonModule } from '@angular/common';
+
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -12,13 +12,12 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 @Component({
   selector: 'app-movies-list-page',
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatDatepickerModule,
     MovieCardComponent
-  ],
+],
   providers: [
     provideNativeDateAdapter()
   ],
