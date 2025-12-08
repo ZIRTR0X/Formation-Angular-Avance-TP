@@ -1,6 +1,6 @@
 import { Provider } from "@angular/core";
-import { MoviesServiceMock } from "../ressources/movies/movies.service.mock";
-import { MoviesService } from "../ressources/movies/movies.service";
+import { MoviesServiceMock } from "../app/ressources/movies/movies.service.mock";
+import { MoviesService } from "../app/ressources/movies/movies.service";
 
 export const ENVIRONMENT_PROVIDERS: Provider[] = [
     { provide: MoviesService, useClass: MoviesServiceMock }

@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { ENVIRONMENT_PROVIDERS } from './environments/provider';
+import { ENVIRONMENT_PROVIDERS } from '../environments/provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [

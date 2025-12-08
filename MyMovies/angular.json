@@ -52,8 +52,8 @@
             "mock": {
               "fileReplacements": [
                 {
-                  "replace": "src/app/environments/provider.ts",
-                  "with": "src/app/environments/provider.mock.ts"
+                  "replace": "src/environments/provider.ts",
+                  "with": "src/environments/provider.mock.ts"
                 }
               ]
             }
