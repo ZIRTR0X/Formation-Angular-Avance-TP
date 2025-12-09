@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { createClient } from '@supabase/supabase-js';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { environment } from '../../../environments/environments';
+import { from, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -39,5 +40,41 @@ export class AuthService {
 
   getToken(tokenName: string): string | null {
     return localStorage.getItem(tokenName);
+  }
+
+  logout(): void {
+    const supabase = createClient(environment.apiUrl, environment.apiKey);
+    supabase.auth.signOut();
+
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    localStorage.removeItem('token_expiration');
+    this.router.navigate(['/login']);
+  }
+
+  refreshToken(): Observable<string> {
+    const supabase = createClient(environment.apiUrl, environment.apiKey);
+    const refreshToken = this.getToken('refresh_token');
+
+
+    if(!refreshToken) {
+      throw new Error('No refresh token available');
+    }
+
+
+    return from(supabase.auth.refreshSession({
+      refresh_token: refreshToken
+    }).then(({ data, error }) => {
+      if (error) {
+        throw new Error('Failed to refresh token: ' + error.message);
+      }
+
+      if(data.session) {
+        this.storeTokens(data.session.access_token, data.session.refresh_token);
+        return data.session.access_token;
+      }
+
+      throw new Error('No session data available');
+    }));
   }
 }

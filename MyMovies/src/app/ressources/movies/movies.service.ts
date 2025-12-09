@@ -12,24 +12,12 @@ export class MoviesService {
   private readonly http = inject(HttpClient);
 
   async getMovies(): Promise<Movie[]> {
-    const token = localStorage.getItem('access_token') || '';
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      ApiKey: environment.apiKey,
-    };
-    const responses: MoviePayload[] = await firstValueFrom(this.http.get<MoviePayload[]>(`${environment.apiUrl}/rest/v1/movies?select=*`, { headers }));
+    const responses: MoviePayload[] = await firstValueFrom(this.http.get<MoviePayload[]>(`${environment.apiUrl}/rest/v1/movies?select=*`));
     return responses.length > 0 ? responses.map(this.mapToMovie) : [];
   }
 
   async getMovie(id: string): Promise<Movie | null> {
-    const token = localStorage.getItem('access_token') || '';
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      ApiKey: environment.apiKey,
-    };
-    const responses: MoviePayload[] = await firstValueFrom(this.http.get<MoviePayload[]>(`${environment.apiUrl}/rest/v1/movies?id=eq.${id}`, { headers }));
+    const responses: MoviePayload[] = await firstValueFrom(this.http.get<MoviePayload[]>(`${environment.apiUrl}/rest/v1/movies?id=eq.${id}`));
     return responses.length > 0 ? this.mapToMovie(responses[0]) : null;
   }
 
