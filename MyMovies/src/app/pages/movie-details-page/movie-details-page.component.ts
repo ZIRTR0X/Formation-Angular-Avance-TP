@@ -1,10 +1,14 @@
 import { Component, computed, inject, input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MoviesStore } from '../../ressources/movies/stores/movies.store';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-movie-details-page',
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    TranslatePipe,
+  ],
   templateUrl: './movie-details-page.html',
   styleUrl: './movie-details-page.css',
 })

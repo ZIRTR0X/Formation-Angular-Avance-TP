@@ -1,37 +1,37 @@
 @let movie = movieInput();
 @if (movie) {
-<div>
-    <h1>Movie details</h1>
-
-    <div class="details-container">
-    <h2>{{ movie.title }}</h2>
-    <p>
-        <strong>Description:</strong> {{ movie.description }}
-    </p>
-    <p>
-        <strong>Release Date:</strong>
-        {{ movie.releaseDate | date }}
-    </p>
-    <p>
-        <strong>Main Actors:</strong>
-        {{ movie.mainActors.join(", ") }}
-    </p>
-    <p>
-        <strong>Rotten Tomatoes Score:</strong>
-        {{ movie.rottenTomatoesScore }}%
-    </p>
-    <p>
-        <strong>Director:</strong> {{ movie.director }}
-    </p>
-    <p>
-        <strong>Producer:</strong> {{ movie.producer }}
-    </p>
-    </div>
-
     <div>
-        <h2>Movie Poster</h2>
-        <img [src]="imageMovieUrl()" style="width: 200px; height: auto" />
-    </div>
+        <h1>{{ "MOVIE_DETAILS" | translate }}</h1>
 
-</div>
+        <div class="details-container">
+        <h2>{{ movie.title }}</h2>
+        <p>
+            <strong>{{ "DESCRIPTION" | translate }}:</strong> {{ movie.description }}
+        </p>
+        <p>
+            <strong>{{ "RELEASE_DATE" | translate }}:</strong>
+            {{ movie.releaseDate | date }}
+        </p>
+        <p>
+            <strong>{{ "MAIN_ACTORS" | translate }}:</strong>
+            {{ movie.mainActors.join(", ") }}
+        </p>
+        <p>
+            <strong>{{ "ROTTEN_TOMATOES_SCORE" | translate }}:</strong>
+            {{ movie.rottenTomatoesScore }}%
+        </p>
+        <p>
+            <strong>{{ "DIRECTOR" | translate }}:</strong> {{ movie.director }}
+        </p>
+        <p>
+            <strong>{{ "PRODUCER" | translate }}:</strong> {{ movie.producer }}
+        </p>
+        </div>
+
+        <div>
+            <h2>{{ "MOVIE_POSTER" | translate }}</h2>
+            <img [src]="imageMovieUrl()" style="width: 200px; height: auto" />
+        </div>
+
+    </div>
 }

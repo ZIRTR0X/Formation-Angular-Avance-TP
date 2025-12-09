@@ -9,21 +9,23 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": "en",
+        "locales": {
+          "fr": "src/locale/messages.fr.xlf"
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
             "polyfills": [
-              "zone.js"
+              "zone.js",
+              "@angular/localize/init"
             ],
             "tsConfig": "tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
+            "assets": ["src/assets"],
             "styles": [
               "src/styles.css"
             ]
@@ -50,6 +52,19 @@
               "sourceMap": true
             },
             "mock": {
+              "localize": ["en"],
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/provider.ts",
+                  "with": "src/environments/provider.mock.ts"
+                }
+              ]
+            },
+            "mock-fr": {
+              "localize": ["fr"],
               "fileReplacements": [
                 {
                   "replace": "src/environments/provider.ts",
@@ -71,6 +86,9 @@
             },
             "mock": {
               "buildTarget": "MyMovies:build:mock"
+            },
+            "mock-fr": {
+              "buildTarget": "MyMovies:build:mock-fr"
             }
           },
           "defaultConfiguration": "development"

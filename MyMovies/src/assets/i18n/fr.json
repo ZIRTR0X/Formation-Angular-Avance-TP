@@ -1,0 +1,10 @@
+{
+    "MOVIE_DETAILS": "Détails du film",
+    "DESCRIPTION": "Description",
+    "RELEASE_DATE": "Date de sortie",
+    "MAIN_ACTORS": "Acteurs principaux",
+    "ROTTEN_TOMATOES_SCORE": "Note Rotten Tomatoes",
+    "DIRECTOR": "Réalisateur",
+    "PRODUCER": "Producteur",
+    "MOVIE_POSTER": "Affiche du film"
+}

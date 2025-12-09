@@ -1,18 +1,18 @@
-<h1>Movies List</h1>
+<h1 i18n>Movies List</h1>
 
 @defer (when !isLoading()) {
     @if (moviesCount() > 0) {
         <p>
-            <span>Movies count :</span> {{moviesCount()}}
+            <span i18n>Movies count :</span> {{moviesCount()}}
         </p>
         <p>
-            <span>Movies count 2:</span> {{moviesCountLinked()}}
+            <span i18n>Movies count 2:</span> {{moviesCountLinked()}}
         </p>
     } @else {
-        <p>No movies available.</p>
+        <p i18n>No movies available.</p>
     }
 
-    <button (click)="add()">Add</button>
+    <button (click)="add()" i18n>Add</button>
 
 
     @for (movie of movies(); track movie.id) {
@@ -20,17 +20,16 @@
     }
 
     <form [formGroup]="movieForm" (ngSubmit)="onSubmit()">
-        <label>Title :</label>
+        <label i18n>Title :</label>
         <input type="text" formControlName="title" placeholder="Movie Title">
     
         <br>
 
-        <label>Description :    </label>
+        <label i18n>Description :</label>
         <input type="text" formControlName="description">
 
         <mat-form-field>
-            <mat-label>Release date :</mat-label>
-
+            <mat-label i18n>Release date :</mat-label>
             <input matInput [matDatepicker]="picker" formControlName="releaseDate">
 
             <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
@@ -40,10 +39,10 @@
 
         <br>
 
-        <button type="submit">Add</button>
+        <button type="submit" i18n>Add</button>
     </form>
 
 }
 @placeholder() {
-    <p>Loading movies...</p>
+    <p i18n>Loading movies...</p>
 }
