@@ -1,0 +1,12 @@
+<!-- Header personnalisé -->
+<ng-content select="[header]"/>
+
+<div class="profile-body">
+  <h3>{{ user().name }}</h3>
+  <p>{{ user().email }}</p>
+</div>
+
+<!-- Footer personnalisé -->
+<ng-content select="[footer]">
+  test default
+</ng-content>

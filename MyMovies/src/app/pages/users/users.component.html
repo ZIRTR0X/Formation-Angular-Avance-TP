@@ -1,0 +1,57 @@
+<ng-template #userTemplate let-user>
+  <div class="user-card">
+    <h3>{{ user.name }}</h3>
+    <p>{{ user.email }}</p>
+  </div>
+</ng-template>
+
+@if (user.isLoading()) {
+  On affiche un loader
+}
+
+@if(user.error()) {
+  <p>Erreur lors du chargement des utilisateurs : {{ user.error() }}</p>
+}
+
+@if(user.hasValue()){
+
+  <div>
+    <h2>ngTemplateOutlet</h2>
+
+    <!-- 1ère instance -->
+    <ng-container
+      [ngTemplateOutlet]="userTemplate"
+      [ngTemplateOutletContext]="{ $implicit: user.value()[0] }"
+    />
+
+    <!-- 2ème instance -->
+    <ng-container
+      *ngTemplateOutlet="userTemplate; context: { $implicit: user.value()[1] }"
+    />
+
+  </div>
+
+  <!-- 2 eme partie avec le component user-profile  -->
+  <div>
+    <h2>ng-content</h2>
+
+    <app-user-profile [user]="user.value()[2]">
+      <div header>
+        <h3>👤 Détails de l'utilisateur</h3>
+      </div>
+
+      <div footer>
+        <button>Contacter</button>
+      </div>
+    </app-user-profile>
+  </div>
+
+  <!-- 3 eme partie les widgets -->
+  <div class="widget-zone">
+    <h2>ngComponentOutlet</h2>
+
+    @for (widget of widgets(); track $index) {
+      <ng-container *ngComponentOutlet="widget.component; inputs: widget.inputs"/>
+    }
+  </div>
+}

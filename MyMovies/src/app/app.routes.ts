@@ -17,6 +17,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent),
     },
     {
+        path: "users",
+        loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
+        canActivate: [AuthGuard],
+    },
+    {
         path: '**',
         redirectTo: 'movies'
     },
